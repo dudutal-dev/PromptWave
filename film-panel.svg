@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+<defs>
+<linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06080d"/><stop offset="1" stop-color="#1a1027"/></linearGradient>
+<radialGradient id="r" cx=".5" cy=".3" r=".7"><stop stop-color="#9333ea" stop-opacity=".6"/><stop offset="1" stop-color="#9333ea" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="900" height="600" fill="url(#bg2)"/>
+<rect width="900" height="600" fill="url(#r)"/>
+<rect x="100" y="90" width="700" height="420" rx="28" fill="#0b0f18" stroke="#ffffff22"/>
+<rect x="140" y="130" width="620" height="250" rx="18" fill="#121826"/>
+<circle cx="450" cy="255" r="64" fill="#ffffff12"/>
+<polygon points="430,215 430,295 500,255" fill="#f8fafc"/>
+<g stroke="#22d3ee" stroke-width="4" opacity=".7">
+<path d="M150 450 C220 410 270 490 340 450 S470 410 540 455 S680 500 750 445" fill="none"/>
+</g>
+<g fill="#7c3aed">
+<rect x="150" y="420" width="120" height="10" rx="5"/>
+<rect x="290" y="420" width="80" height="10" rx="5"/>
+<rect x="390" y="420" width="150" height="10" rx="5"/>
+</g>
+</svg>
