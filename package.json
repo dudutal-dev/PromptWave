@@ -1,0 +1,24 @@
+{
+  "name": "promptwave-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PromptWave cinematic AI music prompt studio",
+  "scripts": {
+    "serve": "npx serve .",
+    "cap:init": "npx cap init PromptWave com.promptwave.studio --web-dir=.",
+    "cap:add:android": "npx cap add android",
+    "cap:add:ios": "npx cap add ios",
+    "cap:sync": "npx cap sync",
+    "cap:open:android": "npx cap open android",
+    "cap:open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest",
+    "@capacitor/android": "latest",
+    "@capacitor/ios": "latest",
+    "serve": "latest"
+  }
+}

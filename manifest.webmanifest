@@ -1,0 +1,68 @@
+{
+  "id": "/",
+  "name": "PromptWave Studio",
+  "short_name": "PromptWave",
+  "description": "סטודיו מקומי ליצירת פרומפטים למוזיקה ב-AI ולניתוח אודיו ווידאו.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#05070c",
+  "theme_color": "#7c3aed",
+  "categories": [
+    "music",
+    "productivity",
+    "multimedia"
+  ],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "יצירת פרומפט",
+      "short_name": "יצירה",
+      "url": "./index.html#composer",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "ניתוח מדיה",
+      "short_name": "ניתוח",
+      "url": "./index.html#analyzer",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+}

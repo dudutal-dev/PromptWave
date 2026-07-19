@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="מחולל פרומפטים מקצועי למנועי יצירת מוזיקה ב-AI, כולל ניתוח אודיו מקומי ללא API." />
+  <title>PromptWave Studio</title>
+  <meta name="theme-color" content="#7c3aed" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PromptWave" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">PW</div>
+        <div>
+          <h1>PromptWave</h1>
+          <p>AI Music Prompt Studio</p>
+        </div>
+      </div>
+
+      <div class="nav-label">Workspace</div>
+      <nav class="nav" aria-label="ניווט ראשי">
+        <button class="nav-item active" data-view="composer">יצירת פרומפט</button>
+        <button class="nav-item" data-view="analyzer">ניתוח מדיה</button>
+        <button class="nav-item" data-view="platforms">מנועי AI</button>
+        <button class="nav-item" data-view="history">היסטוריה</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="privacy-card">
+          <strong>פרטיות מלאה</strong>
+          <span>קובצי אודיו ווידאו מנותחים בדפדפן ואינם נשלחים לשום שרת.</span>
+        </div>
+        <span class="status-chip">Local engine active</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-copy">
+          <span class="eyebrow">LOCAL-FIRST · NO API</span>
+          <h2 id="viewTitle">יצירת פרומפט מקצועי</h2>
+          <p class="topbar-subtitle">סטודיו חכם ליצירת בריפים ופרומפטים למוזיקה, אודיו ווידאו — ישירות בדפדפן.</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="installAppBtn" class="install-app-button hidden" type="button">התקנת האפליקציה</button>
+          <button id="themeToggle" class="icon-button" aria-label="החלפת ערכת נושא">◐</button>
+        </div>
+      </header>
+      <section id="cinematicHero" class="cinematic-hero">
+        <div class="cinematic-hero__overlay"></div>
+        <div class="cinematic-hero__content">
+          <span class="cinema-kicker">AI MUSIC FOR STORY, MOTION & EMOTION</span>
+          <h3>הפוך רעיון, טרק או קליפ<br>לשפה מוזיקלית קולנועית</h3>
+          <p>בניית פרומפטים שמרגישים כמו בריף לבמאי מוזיקלי — עם קצב, מתח, קשת רגשית, שיא ופתרון.</p>
+          <div class="cinema-actions">
+            <button class="primary-button" data-jump="composer">צור פרומפט קולנועי</button>
+            <button class="secondary-button" data-jump="analyzer">נתח וידאו או טרק</button>
+          </div>
+        </div>
+        <div class="cinematic-hero__meta">
+          <div><span>01</span><strong>Story</strong></div>
+          <div><span>02</span><strong>Emotion</strong></div>
+          <div><span>03</span><strong>Rhythm</strong></div>
+          <div><span>04</span><strong>Impact</strong></div>
+        </div>
+      </section>
+    
+
+      <section class="dashboard-strip" aria-label="נתוני מערכת">
+        <article class="stat-card"><span>מנועי AI נתמכים</span><strong>11</strong></article>
+        <article class="stat-card"><span>עיבוד קבצים</span><strong>מקומי</strong></article>
+        <article class="stat-card"><span>סוגי מדיה</span><strong>Audio + Video</strong></article>
+        <article class="stat-card"><span>חיבור API</span><strong>לא נדרש</strong></article>
+      </section>
+
+      <section id="composerView" class="view active">
+        <div class="grid two-cols">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">Creative brief</span><h3>1. תארו את המוזיקה</h3>
+                <p>אפשר לכתוב רעיון חופשי, תיאור מפורט או הוראות הפקה.</p>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>תיאור חופשי</span>
+              <textarea id="description" rows="7" placeholder="לדוגמה: טראק סינת'ווייב קולנועי, לילי ומלנכולי, עם בס אנלוגי, תופים גדולים וסולו סקסופון לקראת הסיום."></textarea>
+            </label>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>סוג יצירה</span>
+                <select id="creationType">
+                  <option value="song">שיר מלא</option>
+                  <option value="instrumental">אינסטרומנטלי</option>
+                  <option value="soundtrack">פסקול</option>
+                  <option value="loop">לופ</option>
+                  <option value="jingle">ג'ינגל</option>
+                  <option value="ambient">אווירה / סאונדסקייפ</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>שפה</span>
+                <select id="language">
+                  <option value="he">עברית</option>
+                  <option value="en">אנגלית</option>
+                  <option value="none">ללא שירה</option>
+                  <option value="mixed">רב-לשוני</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>ז'אנר</span>
+                <input id="genre" placeholder="Synthwave, Pop, Techno..." />
+              </label>
+
+              <label class="field">
+                <span>מצב רוח</span>
+                <input id="mood" placeholder="מרגש, אפל, נוסטלגי..." />
+              </label>
+
+              <label class="field">
+                <span>BPM</span>
+                <input id="bpm" type="number" min="40" max="240" placeholder="למשל 118" />
+              </label>
+
+              <label class="field">
+                <span>סולם</span>
+                <input id="keySignature" placeholder="למשל A minor" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>כלים ואלמנטים מרכזיים</span>
+              <input id="instruments" placeholder="תופים חיים, פסנתר, 808, מיתרים, גיטרה..." />
+            </label>
+
+            <label class="field">
+              <span>מבנה רצוי</span>
+              <input id="structure" placeholder="Intro קצר, בית, פזמון, בית, ברידג', פזמון גדול, Outro" />
+            </label>
+
+            <label class="field">
+              <span>מה להימנע ממנו</span>
+              <input id="negative" placeholder="ללא autotune מוגזם, ללא distortion, ללא פתיחה ארוכה..." />
+            </label>
+          </article>
+
+          <article class="panel sticky-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">Prompt engine</span><h3>2. בחרו מנוע AI</h3>
+                <p>הפלט מותאם לאופי ולמבנה הפרומפט של כל פלטפורמה.</p>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>פלטפורמה</span>
+              <select id="platform"></select>
+            </label>
+
+            <div id="platformSummary" class="platform-summary"></div>
+
+            <div class="actions">
+              <button id="generateBtn" class="primary-button">יצירת פרומפט</button>
+              <button id="enhanceBtn" class="secondary-button">שדרוג אוטומטי</button>
+            </div>
+
+            <div id="resultCard" class="result-card hidden">
+              <div class="result-toolbar">
+                <strong>הפרומפט המוכן</strong>
+                <div>
+                  <button id="copyBtn" class="small-button">העתקה</button>
+                  <button id="downloadBtn" class="small-button">שמירה</button>
+                </div>
+              </div>
+              <pre id="promptOutput"></pre>
+              <div id="promptTips" class="tips"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="analyzerView" class="view">
+        <div class="grid two-cols">
+          <article class="panel">
+            <span class="section-kicker">Media intelligence</span><h3>ניתוח אודיו או וידאו מקומי</h3>
+            <p class="muted">העלו קובץ אודיו או וידאו. הקובץ מנותח מקומית ואינו נשלח לשרת.</p>
+
+            <label id="dropZone" class="drop-zone">
+              <input id="mediaFile" type="file" accept="audio/*,video/*" hidden />
+              <span class="drop-icon">♫ ◉</span>
+              <strong>גררו אודיו או וידאו לכאן, או לחצו לבחירה</strong>
+              <small>MP3, WAV, M4A, OGG, MP4, MOV, WebM ועוד — לפי תמיכת הדפדפן</small>
+            </label>
+
+            <div id="mediaInfo" class="audio-info hidden"></div>
+            <audio id="audioPreview" controls class="audio-preview hidden"></audio>
+            <video id="videoPreview" controls playsinline preload="metadata" class="video-preview hidden"></video>
+            <canvas id="waveform" width="900" height="220" class="waveform hidden"></canvas>
+            <canvas id="videoFrameCanvas" width="320" height="180" class="hidden"></canvas>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">Analysis output</span><h3>מאפיינים שזוהו</h3>
+                <p>המערכת משלבת ניתוח אודיו וניתוח ויזואלי בסיסי כדי לבנות פרומפט מוזיקלי מתאים למדיה.</p>
+              </div>
+            </div>
+
+            <div id="analysisEmpty" class="empty-state">לא נטען טרק עדיין.</div>
+            <div id="analysisResults" class="analysis-results hidden"></div>
+
+            <label class="field">
+              <span>מה תרצו ליצור בהשראת המדיה?</span>
+              <textarea id="analysisRequest" rows="4" placeholder="לדוגמה: צור מוזיקה קולנועית שמתחילה רגועה, עולה עם קצב העריכה ומגיעה לשיא בסיום."></textarea>
+            </label>
+
+            <button id="useAnalysisBtn" class="primary-button" disabled>יצירת פרומפט מהמדיה</button>
+          </article>
+        </div>
+      </section>
+
+      
+      <section class="cinema-feature-grid">
+        <article class="cinema-feature cinema-feature--studio">
+          <img src="./assets/studio-panel.svg" alt="אולפן מוזיקה קולנועי">
+          <div>
+            <span>Sound Direction</span>
+            <h3>בריף כמו של מלחין לסרט</h3>
+            <p>הגדר קשת רגשית, נקודות שיא, מוטיב מרכזי, תזמור ומבנה מדויק.</p>
+          </div>
+        </article>
+        <article class="cinema-feature cinema-feature--film">
+          <img src="./assets/film-panel.svg" alt="ניתוח וידאו ומוזיקה">
+          <div>
+            <span>Picture to Score</span>
+            <h3>מוזיקה שמתיישבת על התמונה</h3>
+            <p>התאמה לקצב העריכה, שינויי סצנה, תנועה, צבעוניות ורגע השיא של הווידאו.</p>
+          </div>
+        </article>
+      </section>
+    
+      <section id="platformsView" class="view">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>ספריית מנועי מוזיקה</h3>
+              <p>הבדלים מעשיים בין סוגי הפלט והדרך שבה כדאי לנסח עבורם פרומפט.</p>
+            </div>
+          </div>
+          <div id="platformCards" class="platform-cards"></div>
+        </div>
+      </section>
+
+      <section id="historyView" class="view">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>היסטוריית פרומפטים</h3>
+              <p>נשמרת רק ב-localStorage בדפדפן.</p>
+            </div>
+            <button id="clearHistoryBtn" class="danger-button">מחיקת הכול</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="ניווט מובייל">
+    <button class="mobile-nav-item active" data-view="composer"><span>✦</span><span>יצירה</span></button>
+    <button class="mobile-nav-item" data-view="analyzer"><span>◉</span><span>ניתוח</span></button>
+    <button class="mobile-nav-item" data-view="platforms"><span>⌘</span><span>מנועים</span></button>
+    <button class="mobile-nav-item" data-view="history"><span>↺</span><span>היסטוריה</span></button>
+  </nav>
+  
+  <dialog id="installGuideModal" class="install-modal">
+    <div class="install-modal__header">
+      <div>
+        <span class="section-kicker">Install PromptWave</span>
+        <h3>התקנת האפליקציה</h3>
+      </div>
+      <button id="closeInstallModal" class="icon-button" aria-label="סגירה">×</button>
+    </div>
+    <div id="installInstructions" class="install-instructions"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
